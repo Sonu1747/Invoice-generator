@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegant Invoice Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Serif+Display&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&family=Josefin+Sans:wght@300;400;600&family=Cinzel:wght@400;600&family=Italiana&family=Marcellus&family=Tenor+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Invoice Generator</h1>
+      <p>Choose a template, fill your details, and download as PDF</p>
+    </header>
+
+    <div class="main-content">
+      <!-- Template Selector -->
+      <section class="template-section">
+        <h2>Choose Your Template</h2>
+        <div class="template-grid" id="templateGrid">
+          <button type="button" class="template-card active" data-template="1" title="Classic Serif">Classic Serif</button>
+          <button type="button" class="template-card" data-template="2" title="Minimal Dark">Minimal Dark</button>
+          <button type="button" class="template-card" data-template="3" title="Vintage Ledger">Vintage Ledger</button>
+          <button type="button" class="template-card" data-template="4" title="Modern Gradient">Modern Gradient</button>
+          <button type="button" class="template-card" data-template="5" title="Art Deco">Art Deco</button>
+          <button type="button" class="template-card" data-template="6" title="Nordic Clean">Nordic Clean</button>
+          <button type="button" class="template-card" data-template="7" title="Luxury Gold">Luxury Gold</button>
+          <button type="button" class="template-card" data-template="8" title="Ocean Breeze">Ocean Breeze</button>
+          <button type="button" class="template-card" data-template="9" title="Editorial">Editorial</button>
+          <button type="button" class="template-card" data-template="10" title="Monochrome">Monochrome</button>
+          <button type="button" class="template-card" data-template="11" title="Geometry Pattern">Geometry</button>
+          <button type="button" class="template-card" data-template="12" title="Symmetric Tiles">Symmetric Tiles</button>
+          <button type="button" class="template-card" data-template="13" title="Yellow & Grey Premium">Yellow & Grey</button>
+          <button type="button" class="template-card" data-template="14" title="Premium Wave">Premium Wave</button>
+          <button type="button" class="template-card" data-template="15" title="Modern Corporate">Modern Corporate</button>
+          <button type="button" class="template-card" data-template="16" title="Abstract Design">Abstract</button>
+        </div>
+      </section>
+
+      <!-- Form Section -->
+      <section class="form-section">
+        <h2>Invoice Details</h2>
+        <form id="invoiceForm" class="invoice-form">
+          <div class="form-group company">
+            <h3>Your Company</h3>
+            <label>Logo (URL or leave empty)</label>
+            <input type="url" id="logoUrl" placeholder="https://example.com/logo.png">
+            <label>Company Name</label>
+            <input type="text" id="companyName" required placeholder="Your Company Name">
+          </div>
+
+          <div class="form-group bill-to">
+            <h3>Bill To</h3>
+            <label>Client Name</label>
+            <input type="text" id="clientName" required placeholder="Client / Customer Name">
+            <label>Address</label>
+            <textarea id="clientAddress" rows="2" placeholder="Street, City, State, ZIP"></textarea>
+            <label>Email</label>
+            <input type="email" id="clientEmail" placeholder="client@email.com">
+          </div>
+
+          <div class="form-group invoice-meta">
+            <h3>Invoice Info</h3>
+            <div class="row">
+              <div>
+                <label>Invoice Number</label>
+                <input type="text" id="invoiceNumber" placeholder="INV-001">
+              </div>
+              <div>
+                <label>Date</label>
+                <input type="date" id="invoiceDate">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group items">
+            <h3>Items</h3>
+            <p class="items-hint">Add or remove description rows as needed.</p>
+            <div id="itemsContainer">
+              <div class="item-row">
+                <input type="text" class="item-desc" placeholder="Item description">
+                <input type="number" class="item-amount" placeholder="Amount" min="0" step="0.01" value="">
+                <button type="button" class="btn-remove-row" title="Remove this row" aria-label="Remove row">−</button>
+              </div>
+            </div>
+            <div class="items-actions">
+              <button type="button" id="addItemRow" class="btn btn-outline">+ Add description</button>
+              <button type="button" id="removeItemRow" class="btn btn-outline">Remove description</button>
+            </div>
+          </div>
+
+          <div class="form-group bank">
+            <h3>Bank Details</h3>
+            <label>Account Name</label>
+            <input type="text" id="accountName" placeholder="Account Holder Name">
+            <label>Bank Name</label>
+            <input type="text" id="bankName" placeholder="Bank Name">
+            <label>Account Number</label>
+            <input type="text" id="accountNumber" placeholder="Account Number">
+          </div>
+
+          <div class="form-group signature">
+            <h3>Signature</h3>
+            <label>Signature (URL or leave empty for text)</label>
+            <input type="url" id="signatureUrl" placeholder="https://example.com/signature.png">
+            <label>Or type name for signature line</label>
+            <input type="text" id="signatureName" placeholder="Authorized Signatory">
+          </div>
+        </form>
+      </section>
+
+      <!-- Preview & Actions -->
+      <section class="preview-section">
+        <div class="preview-actions">
+          <button type="button" id="updatePreview" class="btn btn-secondary">Update Preview</button>
+          <button type="button" id="downloadPdf" class="btn btn-primary">Download as PDF</button>
+        </div>
+        <div class="preview-wrapper">
+          <div id="invoicePreview" class="invoice-preview template-1">
+            <!-- Invoice content injected by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
